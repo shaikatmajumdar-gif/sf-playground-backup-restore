@@ -72,7 +72,7 @@ Ephemeral Salesforce playgrounds (such as **Agentforce Builder**, **Data 360**, 
 |   ├── ORG_METADATA.json     (orgId, username, instanceUrl, watermarks)            |
 |   ├── RESTORE_CHECKLIST.md  (manual Setup toggles, packages, exact row counts)    |
 |   ├── sfdx-project.json     (portable DX project config)                          |
-|   ├── force-app/            (all Agentforce, code, site & schema metadata)       |
+|   ├── force-app/            (all Agentforce, code, site & schema metadata)        |
 |   └── data/                                                                       |
 |        ├── json/*.json      (relational Salesforce Tree JSON for re-import)       |
 |        └── csv/*.csv        (flat spreadsheets for human inspection)              |
