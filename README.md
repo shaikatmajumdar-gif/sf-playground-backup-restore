@@ -30,6 +30,7 @@ A lightweight, reusable set of Salesforce CLI (sf) scripts designed to back up a
 - [4. Inner Workings: `sf_org_restore.sh`](#4-inner-workings-sf_org_restoresh)
 - [5. Caveats, Limitations & Post-Restore Manual UI Steps](#5-caveats-limitations--post-restore-manual-ui-steps)
 - [6. Summary Reference, Usage & Troubleshooting Matrix](#6-summary-reference-usage--troubleshooting-matrix)
+- [7. Example Run](#7-example-run)
 
 ---
 
@@ -248,3 +249,126 @@ After `sf_org_restore.sh` completes on a brand-new playground, perform these ste
 | `Import reported warnings/errors for <ChildObject__c>` | Child table references old Salesforce `Id`s from the expired org or triggers a duplicate rule. | Temporarily deactivate strict duplicate rules in the target org or update parent lookup IDs in `data/json/<ChildObject__c>.json` using the newly created parent IDs from `data/json/<ParentObject>.json`. |
 
 [⬆️ Back to Table of Contents](#table-of-contents)
+
+---
+
+## 7. Example Run
+
+
+### sf_org_backup.sh
+
+```bash
+shaikatm-ltmj96l:SF_Backups shaikat.majumdar$ ./sf_org_backup.sh my-playground
+```
+
+**OUTPUT:**
+
+```
+
+[INFO]  0. Running pre-flight checks for 'my-playground'...
+  -> Authenticated: shaikat.majumdar@cunning-fox-wrr03f.com (00Dak00001XptzpEAB) @ https://cunning-fox-wrr03f-dev-ed.trailblaze.my.salesforce.com
+
+[INFO]  1. [INCREMENTAL] Existing backup folder found at: ./backups/my-playground
+  -> Loaded prior watermarks: lastBackupTimestamp=2026-12-11T21:27:22.000+0000, lastSourceRevision=0
+
+[INFO]  2. Syncing metadata...
+  -> No prior SourceMember watermark found — running in-place source-tracked sync...
+
+ ────────────── Retrieving Metadata ──────────────
+
+ Retrieving v68.0 metadata from shaikat.majumdar@cunning-fox-wrr03f.com using the v68.0 SOAP API
+
+ ✔Preparing retrieve request 2ms
+ ✔Sending request to org 466ms
+ ✔Waiting for the org to respond 2ms
+ ✔Retrieving Metadata 36.14s
+ ✔Done 0ms
+
+ Status: Succeeded
+ Elapsed Time: 36.44s
+
+
+Retrieved Source
+┌─────────┬───────────────────────────────────────────────────────────────────────────────────┬────────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ State   │ Name                                                                              │ Type               │ Path                                                                                                                          │
+├─────────┼───────────────────────────────────────────────────────────────────────────────────┼────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Changed │ standard__AllTabSet                                                               │ CustomApplication  │ force-app/main/default/applications/standard__AllTabSet.app-meta.xml                                                          │
+│ Changed │ standard__AlmDevops                                                               │ CustomApplication  │ force-app/main/default/applications/standard__AlmDevops.app-meta.xml                                                          │
+│ Changed │ standard__AppLauncher                                                             │ CustomApplication  │ force-app/main/default/applications/standard__AppLauncher.app-meta.xml                                                        │
+│ Changed │ standard__Approvals                                                               │ CustomApplication  │ force-app/main/default/applications/standard__Approvals.app-meta.xml                                                          │
+│ Changed │ standard__Chatter                                                                 │ CustomApplication  │ force-app/main/default/applications/standard__Chatter.app-meta.xml                                                            │
+│ Changed │ standard__Community                                                               │ CustomApplication  │ force-app/main/default/applications/standard__Community.app-meta.xml                                                          │
+.
+.
+.
+│ Changed │ Idea.InternalIdeasIdeaRecordType                                                  │ RecordType         │ force-app/main/default/objects/Idea/recordTypes/InternalIdeasIdeaRecordType.recordType-meta.xml                               │
+│ Changed │ ApexDevNet                                                                        │ RemoteSiteSetting  │ force-app/main/default/remoteSiteSettings/ApexDevNet.remoteSite-meta.xml                                                      │
+│ Changed │ User.NoUsernameChangesAllowed                                                     │ ValidationRule     │ force-app/main/default/objects/User/validationRules/NoUsernameChangesAllowed.validationRule-meta.xml                          │
+│ Changed │ Account.Billing                                                                   │ WebLink            │ force-app/main/default/objects/Account/webLinks/Billing.webLink-meta.xml                                                      │
+│ Changed │ Campaign.ViewCampaignInfluenceReport                                              │ WebLink            │ force-app/main/default/objects/Campaign/webLinks/ViewCampaignInfluenceReport.webLink-meta.xml                                 │
+│ Changed │ Case.UpsellCrosssellOpportunity                                                   │ WebLink            │ force-app/main/default/objects/Case/webLinks/UpsellCrosssellOpportunity.webLink-meta.xml                                      │
+│ Changed │ Opportunity.DeliveryStatus                                                        │ WebLink            │ force-app/main/default/objects/Opportunity/webLinks/DeliveryStatus.webLink-meta.xml                                           │
+└─────────┴───────────────────────────────────────────────────────────────────────────────────┴────────────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+[INFO]  3. Syncing database records (JSON + CSV)...
+  -> Account: 0 changes (skipped)
+  -> Contact: 0 changes (skipped)
+  -> Lead: 0 changes (skipped)
+  -> Opportunity: 0 changes (skipped)
+  -> Case: 0 changes (skipped)
+  -> Task: exporting full table...
+  -> Event: exporting full table...
+  -> MessagingSession: exporting full table...
+  [WARN] Skipped No: unable to resolve queryable fields.
+  [WARN] Skipped CUSTOM: unable to resolve queryable fields.
+  [WARN] Skipped objects: unable to resolve queryable fields.
+  [WARN] Skipped found.: unable to resolve queryable fields.
+
+[INFO]  4. Writing ORG_METADATA.json with updated watermarks...
+
+[INFO]  5. Updating restore checklist: ./backups/my-playground/RESTORE_CHECKLIST.md
+
+[INFO]  6. Recreating compressed archive: ./backups/my-playground.tar.gz
+
+[INFO]  Backup Complete!
+  -> Mode      : INCREMENTAL
+  -> Folder    : ./backups/my-playground
+  -> Archive   : ./backups/my-playground.tar.gz
+  -> Metadata  : ./backups/my-playground/ORG_METADATA.json
+  -> Checklist : ./backups/my-playground/RESTORE_CHECKLIST.md
+```
+
+### sf_org_restore.sh
+
+```bash
+shaikatm-ltmj96l:SF_Backups shaikat.majumdar$ ./sf_org_restore.sh \
+> --backup ./backups/my-playground.tar.gz \
+> --alias my-playground \
+> --instance-url https://cunning-fox-wrr03f-dev-ed.trailblaze.my.salesforce.com \
+> --username shaikat.majumdar@cunning-fox-wrr03f.com
+```
+
+**OUTPUT:**
+
+```
+[INFO]  0. Extracting archive './backups/my-playground.tar.gz' into temporary workspace...
+
+[INFO]  1. Discovering & validating target connection parameters...
+  -> Target Alias : my-playground
+  -> Instance URL : https://cunning-fox-wrr03f-dev-ed.trailblaze.my.salesforce.com  [source: CLI flag]
+  -> Username     : shaikat.majumdar@cunning-fox-wrr03f.com  [source: CLI flag]
+
+[INFO]  2. Checking local CLI state AND live remote reachability for 'my-playground'...
+  -> Local session found (shaikat.majumdar@cunning-fox-wrr03f.com @ https://cunning-fox-wrr03f-dev-ed.trailblaze.my.salesforce.com). Pinging remote org...
+
+[INFO]  Target org 'my-playground' is ACTIVE both locally and remotely and matches your URL/username — nothing needs to be done!
+  -> Org Id       : 00Dak00001XptzpEAB
+  -> Username     : shaikat.majumdar@cunning-fox-wrr03f.com
+  -> Instance URL : https://cunning-fox-wrr03f-dev-ed.trailblaze.my.salesforce.com
+  -> Action       : Short-circuiting safely (exit 0). Zero changes made.
+```
+
+[⬆️ Back to Table of Contents](#table-of-contents)
+
+---
